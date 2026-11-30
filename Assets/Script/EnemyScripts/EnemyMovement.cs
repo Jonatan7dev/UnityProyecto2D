@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(SpriteRenderer), typeof(EnemyState), typeof(Rigidbody2D))]
@@ -70,6 +69,16 @@ public class EnemyMovement : MonoBehaviour
     {
         if (vida.EstaMuerto) return;
         float ahora = Time.fixedTime;
+        ActualizarPersecucion(ahora);
+
+        if (estado == Estado.Persecucion)
+            MoverHacia(destinoJugador, velocidadPersecucion);
+        else
+            SeguirRuta(ahora);
+    }
+
+    private void ActualizarPersecucion(float ahora)
+    {
         if (VeJugador())
         {
             if (estado != Estado.Persecucion || ahora >= actualizarObjetivo)
@@ -84,11 +93,6 @@ public class EnemyMovement : MonoBehaviour
         {
             IniciarRegreso(ahora);
         }
-
-        if (estado == Estado.Persecucion)
-            MoverHacia(destinoJugador, velocidadPersecucion);
-        else
-            SeguirRuta(ahora);
     }
 
     private void SeguirRuta(float ahora)

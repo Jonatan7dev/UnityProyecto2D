@@ -2,23 +2,19 @@ using UnityEngine;
 
 public class AudioController : MonoBehaviour
 {
-    private AudioSource audio;
+    private AudioSource fuente;
     public AudioClip clipDisparo;
 
-    void Start()
+    private void Awake()
     {
-        audio = GetComponent<AudioSource>();
-    }
-
-    
-    void Update()
-    {
-        
+        fuente = GetComponent<AudioSource>();
     }
 
     public void AudioDisparo()
     {
-        audio.clip = clipDisparo;
-        audio.Play();
+        if (fuente == null) return;
+
+        fuente.clip = clipDisparo;
+        fuente.Play();
     }
 }

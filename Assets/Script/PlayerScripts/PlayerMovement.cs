@@ -24,11 +24,9 @@ public class PlayerMovement : MonoBehaviour
     private PlayerState state;
     public bool enSuelo;
 
-    [Header("Animación")]
     private PlayerAnimation anim;
-    private bool atacando;
+    private bool animandoAtaque;
     private bool saltoSolicitado;
-
 
     private void Awake()
     {
@@ -49,12 +47,12 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
             saltoSolicitado = true;
 
-        if (Input.GetMouseButtonDown(0) && !atacando)
+        if (Input.GetMouseButtonDown(0) && !animandoAtaque)
         {
-            StartCoroutine(Atacar());
+            StartCoroutine(MantenerAnimacionAtaque());
         }
 
-        anim.ActualizarAnimacion(x, enSuelo, atacando);
+        anim.ActualizarAnimacion(x, enSuelo, animandoAtaque);
     }
 
     private void FixedUpdate()
@@ -101,15 +99,14 @@ public class PlayerMovement : MonoBehaviour
             Physics2D.OverlapCircle(groundCheck.position, groundRadius, sueloLayer) != null;
     }
 
-    private IEnumerator Atacar()
+    private IEnumerator MantenerAnimacionAtaque()
     {
-        atacando = true;
+        animandoAtaque = true;
 
         yield return new WaitForSeconds(0.5f);
 
-        atacando = false;
+        animandoAtaque = false;
     }
-
 
     private void OnDrawGizmosSelected()
     {

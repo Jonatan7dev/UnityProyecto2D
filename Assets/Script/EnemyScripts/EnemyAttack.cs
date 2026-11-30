@@ -14,6 +14,6 @@ public class EnemyAttack : MonoBehaviour
         if (!choque.gameObject.TryGetComponent(out PlayerState jugador) || jugador.EstaMuerto) return;
 
         estado.Animacion?.Reproducir(EstadoEnemy.ATTACK);
-        jugador.Vida(danoContacto);
+        jugador.RecibirDanoEnemigo(danoContacto);
     }
 }

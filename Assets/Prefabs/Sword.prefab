@@ -110,7 +110,7 @@ MonoBehaviour:
   shield: 0
   healingAmount: 25
   strengthAmount: 10
-  shieldAmount: 50
+  shieldAmount: 10
   floatAmplitude: 0.2
   floatSpeed: 2
 --- !u!70 &-802015157964288845

@@ -1,6 +1,4 @@
-using NUnit.Framework.Internal.Commands;
 using UnityEngine;
-
 using UnityEngine.UI;
 
 public class BarraVida : MonoBehaviour
@@ -8,15 +6,15 @@ public class BarraVida : MonoBehaviour
     public Image ImageVida;
     private PlayerState player;
     private float vidaMax;
-    void Start()
+
+    private void Start()
     {
         player = GameObject.Find("Knight").GetComponent<PlayerState>();
         vidaMax = player.hp;
     }
 
-    
-    void Update()
+    private void Update()
     {
-        ImageVida.fillAmount = player.hp / vidaMax; 
+        ImageVida.fillAmount = player.hp / vidaMax;
     }
 }

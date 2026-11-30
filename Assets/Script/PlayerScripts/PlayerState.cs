@@ -6,6 +6,7 @@ public class PlayerState : MonoBehaviour
 {
     [Header("Vida")]
     public int hp = 100;
+    private int vidaMaxima;
     public int DmgPincho = 1;
     public int DmgLava = 1;
 
@@ -20,9 +21,12 @@ public class PlayerState : MonoBehaviour
     public bool EstaMuerto { get; private set; }
 
     private float siguienteDanoLava;
+    private float porcentajeEscudo;
 
     private void Start()
     {
+        vidaMaxima = hp;
+
         MostrarTexto();
         if (hp <= 0) Morir();
     }
@@ -37,6 +41,31 @@ public class PlayerState : MonoBehaviour
         if (!EstaMuerto && hp <= 0) Morir();
     }
 
+    public void Heal(int cantidad)
+    {
+        if (EstaMuerto || cantidad <= 0 || hp >= vidaMaxima)
+            return;
+
+        hp = Mathf.Min(vidaMaxima, hp + cantidad);
+
+        MostrarTexto();
+
+        Debug.Log("Vida recuperada: " + cantidad +
+                  " | Vida actual: " + hp);
+    }
+
+    public void ActivarEscudo(float porcentaje)
+    {
+        porcentajeEscudo = Mathf.Clamp(porcentaje, 0f, 100f);
+    }
+
+    public void RecibirDanoEnemigo(int dano)
+    {
+        float multiplicador = 1f - porcentajeEscudo / 100f;
+        int danoFinal = Mathf.RoundToInt(dano * multiplicador);
+        Vida(danoFinal);
+    }
+
     public void Vida(int dano)
     {
         if (EstaMuerto || dano <= 0)
@@ -48,14 +77,12 @@ public class PlayerState : MonoBehaviour
 
         MostrarTexto();
 
-        // Si el daño es mortal, gestionar la muerte.
         if (hp <= 0)
         {
             Morir();
             return;
         }
 
-        // Reproducir la animación al recibir daño.
         anim?.RecibirGolpe();
     }
 
@@ -66,10 +93,8 @@ public class PlayerState : MonoBehaviour
 
         EstaMuerto = true;
 
-        // Reproducir la animación de muerte.
         anim?.AnimDead();
 
-        // Avisar al GameManager.
         if (gameManager != null)
             gameManager.GameOver();
 
@@ -97,11 +122,12 @@ public class PlayerState : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!EstaMuerto && other.CompareTag("Bandera"))
+        if (EstaMuerto) return;
+
+        if (other.CompareTag("Bandera"))
             SceneManager.LoadScene("Level_1");
-        else if (!EstaMuerto && other.CompareTag("Bandera2"))
+        else if (other.CompareTag("Bandera2"))
             SceneManager.LoadScene("Menu");
-                
     }
 
     // Conservar aquí si algún botón de UI usa este método.

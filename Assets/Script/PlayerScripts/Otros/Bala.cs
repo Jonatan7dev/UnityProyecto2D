@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class Bala : MonoBehaviour
@@ -23,17 +22,12 @@ public class Bala : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Enemy"))
+        if (collision.gameObject.CompareTag("Enemy") &&
+            collision.gameObject.TryGetComponent(out EnemyState enemigo))
         {
-            collision.gameObject.GetComponent<EnemyState>().TakeHp(dmgBala);
-            Destroy(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
+            enemigo.TakeHp(dmgBala);
         }
 
+        Destroy(gameObject);
     }
 }
-
-

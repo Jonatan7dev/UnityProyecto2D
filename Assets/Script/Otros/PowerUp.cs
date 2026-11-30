@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class PowerUp : MonoBehaviour
@@ -9,9 +8,9 @@ public class PowerUp : MonoBehaviour
     public bool shield;
 
     [Header("Power Up Values")]
-    public float healingAmount = 25f;
+    public int healingAmount = 25;
     public float strengthAmount = 10f;
-    public float shieldAmount = 50f;
+    public float shieldAmount = 10f;
 
     [Header("Floating")]
     [SerializeField] private float floatAmplitude = 0.2f;
@@ -26,42 +25,34 @@ public class PowerUp : MonoBehaviour
 
     private void Update()
     {
-        float newY = initialPosition.y +
-            Mathf.Sin(Time.time * floatSpeed) * floatAmplitude;
-
-        transform.position = new Vector3(
-            initialPosition.x,
-            newY,
-            initialPosition.z
-        );
+        float desplazamiento = Mathf.Sin(Time.time * floatSpeed) * floatAmplitude;
+        transform.position = initialPosition + Vector3.up * desplazamiento;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
-        {
-            CollectPowerUp(other.gameObject);
-        }
+        if (!other.CompareTag("Player")) return;
+
+        AplicarEfecto(other.gameObject);
+        Destroy(gameObject);
     }
 
-    private void CollectPowerUp(GameObject player)
+    private void AplicarEfecto(GameObject jugador)
     {
         if (healing)
         {
-            Debug.Log("Healing: " + healingAmount);
-            // Aplicar curación al jugador
+            if (jugador.TryGetComponent(out PlayerState vida))
+                vida.Heal(healingAmount);
         }
         else if (strength)
         {
-            Debug.Log("Strength: " + strengthAmount);
-            // Aumentar la fuerza del jugador
+            if (jugador.TryGetComponent(out PlayerAttack ataque))
+                ataque.AumentarDanoEspada(strengthAmount);
         }
         else if (shield)
         {
-            Debug.Log("Shield: " + shieldAmount);
-            // Aplicar escudo al jugador
+            if (jugador.TryGetComponent(out PlayerState estado))
+                estado.ActivarEscudo(shieldAmount);
         }
-
-        Destroy(gameObject);
     }
 }

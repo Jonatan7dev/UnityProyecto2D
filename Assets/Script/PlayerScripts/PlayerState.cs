@@ -56,7 +56,7 @@ public class PlayerState : MonoBehaviour
 
     public void ActivarEscudo(float porcentaje)
     {
-        porcentajeEscudo = Mathf.Clamp(porcentaje, 0f, 100f);
+        porcentajeEscudo = Mathf.Clamp(porcentajeEscudo + porcentaje, 0f, 100f);
     }
 
     public void RecibirDanoEnemigo(int dano)

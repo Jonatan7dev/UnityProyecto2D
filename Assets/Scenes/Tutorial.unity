@@ -1101,7 +1101,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1.25
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 1a532f41acea4f743aa8447a02967cb7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1647,6 +1647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
   danoContacto: 20
+  SegundosPorDano: 5
 --- !u!114 &458053926
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2112,6 +2113,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
   danoContacto: 20
+  SegundosPorDano: 5
 --- !u!114 &528315490
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6236,6 +6238,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
   danoContacto: 20
+  SegundosPorDano: 5
 --- !u!114 &871992180
 MonoBehaviour:
   m_ObjectHideFlags: 0

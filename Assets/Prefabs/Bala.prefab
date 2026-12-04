@@ -153,6 +153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bala
   speed: 8
+  dmgBala: 10
 --- !u!50 &-2332199784482106830
 Rigidbody2D:
   serializedVersion: 5

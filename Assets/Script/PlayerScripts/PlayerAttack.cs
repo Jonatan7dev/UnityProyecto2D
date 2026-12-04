@@ -7,7 +7,7 @@ public class PlayerAttack : MonoBehaviour
     public GameObject balaPrefab;
     public float distanciaDisparo = 1f;
 
-    private float DanoEspada = 10f;
+    public float DanoEspada = 10f;
 
     [Header("Espada")]
     public float disRayo = 10f;

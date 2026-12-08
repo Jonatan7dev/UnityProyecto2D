@@ -88,6 +88,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2ec3d2f4b491e14a9e3f66238a6f390, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarraVida
+  personaje: {fileID: 0}
+  enemigo: {fileID: 0}
   ImageVida: {fileID: 3715275013654977697}
 --- !u!1 &2016360434381810760
 GameObject:
@@ -391,7 +393,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerState
   hp: 100
-  DmgPincho: 5
+  DmgPincho: 10
   DmgLava: 5
   texto: {fileID: 0}
   gameManager: {fileID: 0}
@@ -431,6 +433,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   balaPrefab: {fileID: 2825401881549197922, guid: a25c05a5eaba76045b839aaf14f07ef4, type: 3}
   distanciaDisparo: 1
+  DanoEspada: 10
   disRayo: 2
   layersActive:
     serializedVersion: 2

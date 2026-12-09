@@ -52,6 +52,22 @@ public class EnemyAnimation : MonoBehaviour
         }
     }
 
+    public float ReproducirAnimacion(string nombre)
+    {
+        foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+        {
+            if (clip.name == nombre)
+            {
+                animator.Play(nombre, 0, 0f);
+                animacionActual = nombre;
+                finAccion = Time.time + clip.length;
+                return clip.length;
+            }
+        }
+
+        return 0f;
+    }
+
     private float ReproducirAccion(string nombre)
     {
         // Cada enemigo reproduce solo las acciones para las que tiene un clip.

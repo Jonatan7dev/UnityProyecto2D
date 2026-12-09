@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class PlayerState : MonoBehaviour
 {
+    public bool tieneLlave = false;
+    
     [Header("Vida")]
     public int hp = 100;
     private int vidaMaxima;
